@@ -73,6 +73,7 @@ hitomi.la##+js(noeval)
 *##:is([class*="--bottom"],[class*="--middle"],[class*="--top"])[role="complementary"]
 *##:is([class*="--middle"]):has(> [class*="Horizontal"])
 *##:is([class*="container"][class*="--middle"],[class*="isExp"]:is([class*="isOneLine"],[class*="container"]),[class*="thumb-list"][class*="thumbContainer"],[class*="cookie-banner"],[class*="item--widget"],[class*="insideVideoList"],[class="hptab"],[class="player-ads-col"],[class="player-banner"],[class="say-banner-group"][aria-label="Advertisement"],[class="say-site-popup-backdrop"],[class~="adsbox"],[class~="ad-banner"],[class~="ad-unit"],[class~="text-ad"],[class*="_300x250"],[class~="adsbygoogle"],[class~="say-site-popup-backdrop"],[class~="say-site-popup-backdrop"] + *)
+*##:is([class*="premium-n-overlay"]):has([class*="container"])
 *##:is([class*="thumb-list-mobile-item"]):has([class*="imageContainer"])
 *##:is([data-asg-ins])
 *##:is([data-role*="bottom"]):has(> [class*="--bottom"])
