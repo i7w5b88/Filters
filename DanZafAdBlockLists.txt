@@ -15,7 +15,7 @@
 *$xmlhttprequest,third-party,domain=~303in.top
 *$popup,third-party
 *$popunder
-*$other
+*$other,domain=~github.com
 /^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*(?:pemsrv|stripchat)\.com([\/:?#]|$)/$document
 *$document,csp=worker-src 'none',from=xhamster.com
 !----------------------------------------------------------!
@@ -52,7 +52,6 @@ xhamster.*##+js(remove-cookie, video_view_count)
 *##+js(prevent-xhr, /hpyjmp|marzaent/)
 *##+js(prevent-fetch, /hpyjmp|marzaent/)
 xhamster.*##+js(remove-node-text, script, bannerRight)
-*##+js(prevent-canvas)
 *,~/(?:duckduckgo|javenglish)\.(?:c(?:c|l(?:ick|oud)|n|om?)|i(?:d|o)|li|m(?:e(?:dia)?|y)?|net(?:work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)(?:\.id)?/##+js(disable-newtab-links)
 *##+js(prevent-window-open)
 hitomi.la##+js(noeval)
@@ -60,11 +59,11 @@ hitomi.la##+js(noeval)
 !-------------------- Filter Exception --------------------!
 !----------------------------------------------------------!
 @@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*(?:b|gold|cdnsolutions|githubassets|hanime|vstream)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)(?:[/?#].*)?$/$script,third-party
-@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9-]+\/(?:[^?#]*\/)?(?:(?:chunks|recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))(?:(?:[^?#\/]*[.-])?(?:[A-Za-z0-9]+[-.])?(?:embed(?:[1-9]{1,3})?|hls|j(?:query|wplayer(?:[1-9]{1,2})?)|lazyload|masonry|p(?:la?ye?r|rovider)|video(?:js)?)(?:[-.](?:core|h(?:lsjs|otkeys)|lazyload|p(?:kgd|olyfilled)|ui)(?:[-.](?:controls))?(?:[-.](?:html5))?)?(?:\.min)?\.js(?:on)?))(?:[/?#].*)?$/$script,third-party,domain=/^(?:(?:stream(?:(?:[1-9]|[1-9][0-9]){1,3})?|playto|video(?:[1-9]{1,3})?|w(?:orker(?:[1-9]{1,3})?|ww)|x)\.)?(?:303in|a2zapk|f4(?:jav|splay)|jav(?:ct|hd(?:porn|z)|xxx)|p(?:inetools|laymogo|orntrex)|s(?:avedvids|extb)|vid(?:ara|eplay))\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|dev|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|us|vip|xyz)$/
-@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*(?:303in|a(?:dvtpe|udinifer)|ca?l(?:listanise|oudwish)|dood(?:stream)?|earnvidjavgg|f4(?:jav|s)|h(?:anerix|entaimo|glink)|javhdz|n1mwq|play(?:mogo|random)|s(?:avedvids|tr(?:eam)?tape)|ryderjet|upload(?:[1-9]{1,3})?|v(?:id(?:ara|eplay)|oe|stream)|ystream)(?:-?(?:cdn?|play))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|us|vip|xyz)(?:[/?#].*)?$/$subdocument,third-party
+@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9-]+\/(?:[^?#]*\/)?(?:(?:chunks|recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))(?:(?:[^?#\/]*[.-])?(?:[A-Za-z0-9]+[-.])?(?:embed(?:[1-9]{1,3})?|hls|j(?:query|wplayer(?:[1-9]{1,2})?)|lazyload|masonry|p(?:la?ye?r|rovider)|video(?:js)?)(?:[-.](?:core|h(?:lsjs|otkeys)|lazyload|p(?:kgd|olyfilled)|ui)(?:[-.](?:controls))?(?:[-.](?:html5))?)?(?:\.min)?\.js(?:on)?))(?:[/?#].*)?$/$script,third-party,domain=/^(?:(?:stream(?:(?:[1-9]|[1-9][0-9]){1,3})?|playto|video(?:[1-9]{1,3})?|w(?:orker(?:[1-9]{1,3})?|ww)|x)\.)?(?:303in|a2zapk|duanju|f4(?:jav|splay)|jav(?:ct|hd(?:porn|z)|xxx)|p(?:inetools|laymogo|orntrex)|s(?:avedvids|extb)|vid(?:ara|eplay))\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|dev|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|us|vip|xyz)$/
+@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*(?:303in|a(?:dvtpe|udinifer)|ca?l(?:listanise|oud(?:flare|wish))|dood(?:stream)?|earnvidjavgg|f4(?:jav|s)|h(?:anerix|entaimo|glink)|javhdz|n1mwq|play(?:mogo|random)|s(?:avedvids|tr(?:eam)?tape)|ryderjet|upload(?:[1-9]{1,3})?|v(?:id(?:ara|eplay)|oe|stream)|ystream)(?:-?(?:cdn?|play))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|us|vip|xyz)(?:[/?#].*)?$/$subdocument,third-party
 @@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9-]+\/(?:[^?#]*\/)?(?:(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3u8|4s|p4)|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$subdocument,third-party,domain=/^(?:www\.)?(?:playmogo)\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)$/
 @@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*(?:acek|b|cdnsolutions|dramiyos|freeanimehentai|gold|helvid|tiktok|v(?:idara|stream))(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)(?:[/?#].*)?$/$xmlhttprequest,third-party
-@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9-]+\/(?:[^?#]*\/)?(?:(?:hls(?:[1-9]{1,3})?|segs)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|j(?:pe?g|s)|gif|m(?:3u8|4s|p4)|svg|t(?:s|xt)|w(?:ebp|off2?)))(?:[/?#].*)?$/$xmlhttprequest,third-party,domain=/^(?:(?:stream(?:(?:[1-9]|[1-9][0-9]){1,3})?|w(?:orker(?:[1-9]{1,3})?|ww))\.)?(?:callistanise|earnvidjavgg|huangguoai|n1mwq|savedvids|v(?:idara|stream))\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)$/
+@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9-]+\/(?:[^?#]*\/)?(?:(?:hls(?:[1-9]{1,3})?|segs)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|j(?:pe?g|s)|gif|key|m(?:3u8|4s|p4)|png|svg|t(?:s|xt)|w(?:ebp|off2?)))(?:[/?#].*)?$/$xmlhttprequest,third-party,domain=/^(?:(?:stream(?:(?:[1-9]|[1-9][0-9]){1,3})?|w(?:orker(?:[1-9]{1,3})?|ww))\.)?(?:callistanise|earnvidjavgg|huangguo(?:ai)?|n1mwq|savedvids|v(?:idara|stream))\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)$/
 @@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*(?:githubusercontent)\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)(?:[/?#].*)?$/$popup,third-party
 @@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9-]+\/(?:[^?#]*\/)?(?:(?:DanZaf)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:svg|xpi))(?:[/?#].*)?$/$other,domain=/^(?:(?:addons|www)\.)?(?:mozilla|streamtape)\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)$/
 !----------------------------------------------------------!
@@ -73,11 +72,14 @@ hitomi.la##+js(noeval)
 *##*:has(> :is([class*="adnative"],[class*="premium-n-overlay"],[class*="under-player-banner"],[href*="servingbase"],[href*="tsyndicate"],[id*="adv-iframe"],[id="adPlayerIfr"],[id="adstripe"]:has(+ [id="channelpromote"]),[id="footadframe"],[id="ifdeskadmiddle"],[src*="campfirecroutondecorator"],[src$="/bn.js"],[src$="/code.js"],[src*="magsrv"]))
 *##:is([class*="--bottom"],[class*="--middle"],[class*="--top"])[role="complementary"]
 *##:is([class*="--middle"]):has(> [class*="Horizontal"])
-*##:is([class$="player-ads-col"],[class*="_300x250"],[class*="container"][class*="--middle"],[class*="isExp"]:is([class*="isOneLine"],[class*="container"]),[class*="cookie-banner"],[class*="item--widget"],[class*="insideVideoList"],[class*="premium-n-overlay"][class*="fixed"],[class*="thumb-list"][class*="thumbContainer"],[class*="vip-server"],[class="hg-fab__dlwrap"],[class="hptab"],[class="mp-ad"],[class="player-banner"],[class="say-banner-group"][aria-label="Advertisement"],[class="say-site-popup-backdrop"],[class~="adsbox"],[class~="ad-banner"],[class~="ad-unit"],[class~="text-ad"],[class~="adsbygoogle"],[class~="say-site-popup-backdrop"],[class~="say-site-popup-backdrop"] + *)
+*##:is([class$="player-ads-col"],[class*="_300x250"],[class*="MarqueeAd"],[class*="cam-thumb__look-like-item"],[class*="container"][class*="--middle"],[class*="isExp"]:is([class*="isOneLine"],[class*="container"]),[class*="cookie-banner"],[class*="item--widget"],[class*="insideVideoList"],[class*="premium-n-overlay"][class*="fixed"],[class*="thumb-list"][class*="thumbContainer"],[class*="vip-server"],[class="hg-fab__dlwrap"],[class="hg-ssp-slot"],[class="hptab"],[class="mp-ad"],[class="player-banner"],[class="say-banner-group"][aria-label="Advertisement"],[class="say-site-popup-backdrop"],[class~="adsbox"],[class~="ad-banner"],[class~="ad-unit"],[class~="text-ad"],[class~="adsbygoogle"],[class~="say-site-popup-backdrop"],[class~="say-site-popup-backdrop"] + *)
+*##:is([class*="container"]):has(> [class*="premium-n-overlay"])
 *##:is([class*="thumb-list-mobile-item"]):has([class*="imageContainer"])
+*##:is([class*="thumb-list__item"]):has([src*="flirtify"])
 *##:is([data-asg-ins])
 *##:is([data-role*="bottom"]):has(> [class*="--bottom"])
 *##:is([data-role*="cookies-modal"],[data-role*="promo-messages"])
 *##:is([id*="admobile"],[id*="cookie-banner"],[id="btasd"],[id~="adbd"][class~="overdiv"])
 *##:is([style*="2147483647"],[style*="9999999"])
 *##:matches-attr(/^data-say-ads/)
+
