@@ -1,0 +1,42 @@
+! Title: DanZaf AdBlock Lists
+! Author: Dwi Arianto
+! Version: 202608281147
+! Description: DanZaf Custom Filter
+! Last modified: Sat, 24 Oct 2026 12:30:24 +0000
+! Expires: 1 days (update frequency)
+!
+!----------------------------------------------------------!
+!------------------------- Filter -------------------------!
+!----------------------------------------------------------!
+*$document,csp=worker-src 'none',from=fullxh.com|megaxh.com|seexh.com|unlockxh4.com|xhaccess.com|xhadult2.com|xhadult3.com|xhamster.*|xhamster10.*|xhamster11.*|xhamster12.*|xhamster13.*|xhamster14.*|xhamster15.*|xhamster16.*|xhamster17.*|xhamster18.*|xhamster19.*|xhamster2.*|xhamster20.*|xhamster3.*|xhamster4.*|xhamster42.*|xhamster46.*|xhamster5.*|xhamster7.*|xhamster8.*|xhamsterporno.mx|xhbig.com|xhbranch5.com|xhchannel.com|xhdate.world|xhlease.world|xhmoon5.com|xhofficial.com|xhopen.com|xhplanet1.com|xhplanet2.com|xhreal2.com|xhreal3.com|xhspot.com|xhtotal.com|xhtree.com|xhvictory.com|xhwebsite.com|xhwebsite5.com|xhwide5.com
+*$script,third-party
+*$subdocument,third-party
+!----------------------------------------------------------!
+!-------------------- Filter Exception --------------------!
+!----------------------------------------------------------!
+@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*(?:danzaf)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)(?:[/?#].*)?$/$script,third-party
+@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9-]+\/(?:[^?#]*\/)?(?:(?:chunks|recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))(?:(?:[^?#\/]*[.-])?(?:asyntc-(?:[a-zA-Z0-9]+)(?:-[a-zA-Z0-9]+){0,2}|(?:[A-Za-z0-9]+[-.])?(?:assetsLoader|chore|e(?:n|xt)|font|manifest|p(?:age|ornstar)|runtime|start)(?:[-.](?:detect|face|modal|start|visible)(?:[-.](?:af))?(?:[-.](?:ff))?)?)(?:\.min)?\.js(?:on)?))(?:[/?#].*)?$/$script,third-party,domain=/^(?:(?:stream(?:(?:[1-9]|[1-9][0-9]){1,3})?|playto|video|w(?:orker(?:[1-9]{1,3})?|ww))\.)?(?:xhamster)\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|dev|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|vip|xyz)$/
+@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*(?:danzaf)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)(?:[/?#].*)?$/$subdocument,third-party
+@@/^https?:\/\/(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9-]+\/(?:[^?#]*\/)?(?:(?:chunks|recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3|4|p)(?:3|4|s|u8)?|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$subdocument,third-party,domain=/^(?:www\.)?(?:danzaf)\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|dev|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|vip|xyz)$/
+!----------------------------------------------------------!
+!----------------------- Scriptlets -----------------------!
+!----------------------------------------------------------!
+xhamster.*##+js(set-constant, history.replaceState, noopFunc)
+xhamster.*##+js(set-constant, initials.layout.layoutPromoProps.promoMessagesWrapperProps.shouldDisplayAdblockMessage, false)
+xhamster.*##+js(set-cookie, cookie_accept, 1)
+xhamster.*##+js(set-cookie, cookie_accept, yes)
+xhamster.*##+js(set-cookie, pShow, true)
+xhamster.*##+js(set-cookie, pShowMob, true)
+xhamster.*##+js(set-cookie, parental-control, yes)
+xhamster.*##+js(set-cookie, ts_popunder, true)
+xhamster.*##+js(set-cookie, x_preroll, 2)
+xhamster.*##+js(set-cookie, x_preroll_shown, 1)
+!----------------------------------------------------------!
+!-------------------- Cosmetics Filter --------------------!
+!----------------------------------------------------------!
+*##:is([class*="--bottom"],[class*="--middle"]) > *:has-text(/^Loading\.\.\.$/):remove()
+*##:is([class*="--bottom"],[class*="--middle"]):not(:has(*))
+*##:is([class*="--top"]):has([id="master_mobile_header"])
+*##:is([class*="cookiesAnnounce"])
+*##:is([data-role="promo-messages-wrapper"])
+
