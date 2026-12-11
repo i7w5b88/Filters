@@ -17,3 +17,9 @@
 !----------------------------------------------------------!
 !-------------------- Cosmetics Filter --------------------!
 !----------------------------------------------------------!
+##:is([aria-label="Advertising"])
+! *##:is([class$="MarqueeAd_viewport"])
+##:is([class*="CollectionAdSlots"],[class*="InlineAds"],[class*="MarqueeAd_viewport"])
+##:is([class="hg-ssp-slot"])
+! *##:is([class^="MarqueeAd_viewport"])
+##:is([id="globalCookieBanner"])
