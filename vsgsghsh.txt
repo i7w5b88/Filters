@@ -26,6 +26,7 @@
 *##+js(prevent-addEventListener, click, /^function\(\)\{const t=Date\.now.+window\.open\(e\.url/)
 *##+js(prevent-addEventListener, contextmenu, event.dispatch.apply)
 *##+js(set-constant, bab, noopFunc)
+*##+js(set-constant, clientSide.adbDetect, noopFunc)
 *##+js(set-constant, console.clear, undefined)
 *##+js(set-constant, googleAd, true)
 *##+js(set-constant, history.replaceState, noopFunc)
