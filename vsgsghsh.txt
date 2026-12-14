@@ -1,14 +1,53 @@
+! Title: DanZaf AdBlock Lists
+! Author: Dwi Arianto
+! Version: 202608281147
+! Description: DanZaf Custom Filter
+! Last modified: Sat, 24 Oct 2026 12:30:24 +0000
+! Expires: 1 days (update frequency)
+!
+!----------------------------------------------------------!
+!------------------------- Filter -------------------------!
+!----------------------------------------------------------!
+!----------------------------------------------------------!
+!-------------------- Filter Exception --------------------!
+!----------------------------------------------------------!
+!----------------------------------------------------------!
+!----------------------- Scriptlets -----------------------!
+!----------------------------------------------------------!
 *##+js(abort-current-script, document.createElement, adblock)
+*##+js(abort-current-script, document.createElement, window.ts)
 *##+js(prevent-addEventListener, click, /^function\(\)\{const t=Date\.now.+window\.open\(e\.url/)
 *##+js(prevent-addEventListener, contextmenu, event.dispatch.apply)
-xhamster.*##+js(set-cookie, pShow, true, , reload, 1)
-xhamster.*##+js(set-cookie, x_preroll, 2)
-xhamster.*##+js(set-cookie, x_preroll_shown, 1)
-xhamster.*##+js(set-cookie, pShowMob, true, , reload, 1)
-xhamster.*##+js(set-cookie, ts_popunder, true, , reload, 1)
 *##+js(set-constant, console.clear, undefined)
 *##+js(set-constant, googleAd, true)
 *##+js(set-constant, history.replaceState, noopFunc)
 *##+js(set-constant, initials.layout.layoutPromoProps.promoMessagesWrapperProps.shouldDisplayAdblockMessage, false)
 *##+js(set-constant, rwt, noopFunc)
 *##+js(set-constant, uas, [])
+xhamster.*##+js(set-cookie, pShow, true, , reload, 1)
+xhamster.*##+js(set-cookie, pShowMob, true, , reload, 1)
+xhamster.*##+js(set-cookie, parental-control, true, , reload, 1)
+xhamster.*##+js(set-cookie, ts_popunder, true, , reload, 1)
+xhamster.*##+js(set-cookie, x_preroll, 2)
+xhamster.*##+js(set-cookie, x_preroll_shown, 1)
+*##+js(edit-object-on-setter, initials, $./^(bannerUnderComments|bannerBottom)$/)
+*##+js(edit-object-on-setter, initials, .*[?.advertiser])
+!----------------------------------------------------------!
+!-------------------- Cosmetics Filter --------------------!
+!----------------------------------------------------------!
+##:is([aria-label="Advertising"])
+! ##:is([class$="MarqueeAd_viewport"])
+##:is([class*="CollectionAdSlots"],[class*="InlineAds"],[class*="MarqueeAd_viewport"],[class*="__look-like-item"],[class*="banner-container"],[class*="cookiesAnnounce"],[class*="premium-n-overlay"],[class*="sp-l"])
+##:is([class*="insideVideoList"][class*="thumbsScrollable"])
+##:is([class="hg-ssp-slot"],[class="thumb-list__item video-thumb"])
+##:is([class^="thumbContainer"]):empty
+##:is([class~="ADTop"],[class~="AdCenter"],[class~="WidthAd"],[class~="video-thumb"][role="button"])
+##:is([class~="thumb-list__item"]):has(> [class*="skeleton-"])
+##:is([class~="thumb-list"]) > :not([class~="video-thumb"], [data-block])
+##:is([data-nav-item-id="cams"])
+##:is([data-role="promo-messages-wrapper"])
+##:is([href*="faphouse"],[href*="flirtify"])
+##:is([id="globalCookieBanner"])
+##:is([id~="onetap_google_intermediate_iframe"])
+##:is([src*="flirtify"])
+##:is([style*="overflow:visible"],[style*="overflow: visible"]):is([style*="position:static"],[style*="position: static"])
