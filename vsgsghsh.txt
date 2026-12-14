@@ -8,12 +8,16 @@
 !----------------------------------------------------------!
 !------------------------- Filter -------------------------!
 !----------------------------------------------------------!
+/^https?:\/\/(?:[a-z]{2}|[a-z]{5,7})?\.?[0-9a-z]{5,16}\.[a-z]{3,7}\/[a-z](?=[a-z]{0,25}[0-9A-Z])[0-9a-zA-Z]{3,26}\/\d{3,6}(?:[?&][_a-z0-9]+=[-0-9a-zA-Z]+)*$/$script,3p,redirect-rule=noop.js,match-case
+/^https?:\/\/[a-z0-9]{5,15}\.(?:com|net)\/tag\.min\.js$/$script,3p,redirect-rule=noopjs,match-case,to=com|net
+/ad-provider.js$redirect=noopjs
+/gtag/js$script,xhr,redirect=googletagmanager_gtm.js:5
 *$subdocument,third-party
 !----------------------------------------------------------!
 !-------------------- Filter Exception --------------------!
 !----------------------------------------------------------!
-@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:danzafvoid)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|dev|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|vip|xyz)(?:[/?#].*)?$/$subdocument,third-party
-@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*[0-9A-Za-z-]+\/(?:[^?#]*\/)?(?:(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3|4|p)(?:3|4|s|u8)?|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$subdocument,third-party,domain=/^(?:www\.)?(?:danzafvoid)\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|dev|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|vip|xyz)$/
+@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:(?:ab|earnvid)jav(?:gg)?|dood|p(?:ioqthn|laymogo)|streamtape|voe)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|dev|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|vip|xyz)(?:[/?#].*)?$/$subdocument,third-party
+@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*[0-9A-Za-z-]+\/(?:[^?#]*\/)?(?:(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3|4|p)(?:3|4|s|u8)?|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$subdocument,third-party,domain=/^(?:www\.)?(?:playmogo)\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|dev|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day|p)?|vip|xyz)$/
 !----------------------------------------------------------!
 !----------------------- Scriptlets -----------------------!
 !----------------------------------------------------------!
@@ -21,12 +25,14 @@
 *##+js(abort-current-script, document.createElement, window.ts)
 *##+js(prevent-addEventListener, click, /^function\(\)\{const t=Date\.now.+window\.open\(e\.url/)
 *##+js(prevent-addEventListener, contextmenu, event.dispatch.apply)
+*##+js(set-constant, bab, noopFunc)
 *##+js(set-constant, console.clear, undefined)
 *##+js(set-constant, googleAd, true)
 *##+js(set-constant, history.replaceState, noopFunc)
-*##+js(set-constant, initials.layout.layoutPromoProps.promoMessagesWrapperProps.shouldDisplayAdblockMessage, false)
 *##+js(set-constant, rwt, noopFunc)
 *##+js(set-constant, uas, [])
+*##+js(set-constant, xPoPAdS, false)
+xhamster.*##+js(set-constant, initials.layout.layoutPromoProps.promoMessagesWrapperProps.shouldDisplayAdblockMessage, false)
 xhamster.*##+js(set-cookie, pShow, true, , reload, 1)
 xhamster.*##+js(set-cookie, pShowMob, true, , reload, 1)
 xhamster.*##+js(set-cookie, parental-control, true, , reload, 1)
@@ -43,8 +49,9 @@ xhamster.*##+js(set-cookie, x_preroll_shown, 1)
 ##:is([class*="CollectionAdSlots"],[class*="InlineAds"],[class*="MarqueeAd_viewport"],[class*="__look-like-item"],[class*="banner-container"],[class*="cookiesAnnounce"],[class*="premium-n-overlay"],[class*="sp-l"])
 ##:is([class*="insideVideoList"][class*="thumbsScrollable"])
 ##:is([class="hg-ssp-slot"],[class="thumb-list__item video-thumb"])
+##:is([class^="code-block code-block-"]):is([style*="margin:8px 0"],[style*="margin: 8px 0"]):is([style*="clear:both"],[style*="clear: both"])
 ##:is([class^="thumbContainer"]):empty
-##:is([class~="ADTop"],[class~="AdCenter"],[class~="WidthAd"],[class~="video-thumb"][role="button"])
+##:is([class~="ADTop"],[class~="AdCenter"],[class~="WidthAd"],[class~="home_iframead"],[class~="video-thumb"][role="button"])
 ##:is([class~="thumb-list__item"]):has(> [class*="skeleton-"])
 ##:is([class~="thumb-list"]) > :not([class~="video-thumb"], [data-block])
 ##:is([data-nav-item-id="cams"])
