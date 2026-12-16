@@ -12,6 +12,8 @@
 *$popup,third-party
 *$popunder,third-party
 *$other,third-party
+/admanager.js$script,redirect-rule=noopjs
+/gtag/js$script,redirect-rule=googletagmanager_gtm.js:5
 !----------------------------------------------------------!
 !-------------------- Filter Exception --------------------!
 !----------------------------------------------------------!
@@ -46,4 +48,3 @@ xhamster.*##+js(set-cookie, x_preroll_shown, true)
 ##:is([id="tracking-url"])
 ##:is([id~="adContainer"])
 *##*:has(>:is([class*="adshare"]))
-
