@@ -15,12 +15,13 @@
 !----------------------------------------------------------!
 !-------------------- Filter Exception --------------------!
 !----------------------------------------------------------!
-@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:danzaf)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)(?:[/?#].*)?$/$xmlhttprequest,third-party
+@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:maxstream)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)(?:[/?#].*)?$/$xmlhttprequest,third-party
 !----------------------------------------------------------!
 !----------------------- Scriptlets -----------------------!
 !----------------------------------------------------------!
 *##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, , elements, .main-wrap)
 *##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, popMagic)
+*##+js(set-constant, clientSide.adbDetect, noopFunc)
 *##+js(set-constant, Element.prototype.requestPointerLock, noopFunc)
 *##+js(set-constant, document.exitPointerLock, noopFunc)
 *##+js(set-constant, popundersPerIP, 0)
