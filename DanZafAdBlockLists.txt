@@ -35,9 +35,12 @@ xhamster.*##+js(set-cookie, x_preroll_shown, true)
 !-------------------- Cosmetics Filter --------------------!
 !----------------------------------------------------------!
 ##:is([aria-label="Third Party Content"])
-##:is([class*="pauseSpotContainer"],[class*="xplayer-hover-menu"])
+##:is([class*="header-ad"],[class*="pauseSpotContainer"],[class*="xplayer-hover-menu"])
+##:is([class="sidebar-ads"])
+##:is([class~="ad-container"])
 ##:is([class~="thumb-list"]) > :not([class~="video-thumb--type-video"], [data-video-type])
 ! ##:is([class~="thumb-list"]) > :is(:not([class~="video-thumb--type-video"], [data-video-type]), [data-is-custom-thumb="1"])
 ##:is([data-role*="promo-messages"])
 ##:is([data-role="cookies-modal"])
+##:is([id~="adContainer"])
 *##*:has(>:is([class*="adshare"]))
