@@ -1,1 +1,37 @@
-
+! Title: DanZaf AdBlock Lists
+! Author: Dwi Arianto
+! Version: 202608281147
+! Description: DanZaf Custom Filter
+! Last modified: Sat, 24 Oct 2026 12:30:24 +0000
+! Expires: 1 days (update frequency)
+!
+!----------------------------------------------------------!
+!------------------------- Filter -------------------------!
+!----------------------------------------------------------!
+!----------------------------------------------------------!
+!-------------------- Filter Exception --------------------!
+!----------------------------------------------------------!
+!----------------------------------------------------------!
+!----------------------- Scriptlets -----------------------!
+!----------------------------------------------------------!
+*##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, , elements, .main-wrap)
+*##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, popMagic)
+*##+js(set-constant, Element.prototype.requestPointerLock, noopFunc)
+*##+js(set-constant, document.exitPointerLock, noopFunc)
+*##+js(set-constant, popundersPerIP, 0)
+xhamster.*##+js(set-cookie, pShow, true)
+xhamster.*##+js(set-cookie, pShowMob, true)
+xhamster.*##+js(set-cookie, parental-control, true)
+xhamster.*##+js(set-cookie, ts_popunder, true)
+xhamster.*##+js(set-cookie, x_preroll, 2, , reload, 1)
+xhamster.*##+js(set-cookie, x_preroll_shown, true)
+!----------------------------------------------------------!
+!-------------------- Cosmetics Filter --------------------!
+!----------------------------------------------------------!
+##:is([aria-label="Third Party Content"])
+##:is([class*="pauseSpotContainer"],[class*="xplayer-hover-menu"])
+##:is([class~="thumb-list"]) > :not([class~="video-thumb--type-video"], [data-video-type])
+! ##:is([class~="thumb-list"]) > :is(:not([class~="video-thumb--type-video"], [data-video-type]), [data-is-custom-thumb="1"])
+##:is([data-role*="promo-messages"])
+##:is([data-role="cookies-modal"])
+*##*:has(>:is([class*="adshare"]))
