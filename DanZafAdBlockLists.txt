@@ -21,13 +21,21 @@
 !----------------------------------------------------------!
 !----------------------- Scriptlets -----------------------!
 !----------------------------------------------------------!
+*##+js(abort-current-script, document.createElement, adblock)
 *##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, , elements, .main-wrap)
-! *##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, popMagic)
+*##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, /^function\(\)\{const t=Date\.now.+window\.open\(e\.url/)
+*##+js(prevent-addEventListener, contextmenu, event.dispatch.apply)
 *##+js(prevent-addEventListener, , popMagic)
 *##+js(set-constant, clientSide.adbDetect, noopFunc)
+*##+js(set-constant, console.clear, undefined)
 *##+js(set-constant, Element.prototype.requestPointerLock, noopFunc)
 *##+js(set-constant, document.exitPointerLock, noopFunc)
+*##+js(set-constant, googleAd, true)
+*##+js(set-constant, history.replaceState, noopFunc)
+*##+js(set-constant, initials.layout.layoutPromoProps.promoMessagesWrapperProps.shouldDisplayAdblockMessage, false)
 *##+js(set-constant, popundersPerIP, 0)
+*##+js(set-constant, rwt, noopFunc)
+*##+js(set-constant, uas, [])
 xhamster.*##+js(set-cookie, pShow, true)
 xhamster.*##+js(set-cookie, pShowMob, true)
 xhamster.*##+js(set-cookie, parental-control, true)
