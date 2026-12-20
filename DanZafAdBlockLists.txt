@@ -66,7 +66,7 @@ xhamster.*##+js(set-cookie, x_preroll, 2, , reload, 1)
 xhamster.*##+js(set-cookie, x_preroll_shown, true)
 *##+js(prevent-fetch, /eventTracking|hpyjmp|marzaent/)
 *##+js(prevent-xhr, /eventTracking|hpyjmp|marzaent/)
-*,~/(?:duckduckgo)\.(?:c(?:c|l(?:ick|oud)|n|om?)|i(?:d|o)|li|m(?:e(?:dia)?|y)?|net(?:work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)(?:\.id)?/##+js(disable-newtab-links)
+*,~/(?:duckduckgo|javenglish)\.(?:c(?:c|l(?:ick|oud)|n|om?)|i(?:d|o)|li|m(?:e(?:dia)?|y)?|net(?:work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)(?:\.id)?/##+js(disable-newtab-links)
 *##+js(prevent-window-open)
 !----------------------------------------------------------!
 !-------------------- Cosmetics Filter --------------------!
@@ -86,3 +86,4 @@ xhamster.*##+js(set-cookie, x_preroll_shown, true)
 *##:is([class*="--bottom"],[class*="--middle"],[class*="cam-thumb"]):not(:has(*))
 *##:is([style*="2147483647"],[style*="9999999"])
 *##:matches-attr(/^data-say-ads/)
+
