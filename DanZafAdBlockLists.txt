@@ -8,16 +8,25 @@
 !----------------------------------------------------------!
 !------------------------- Filter -------------------------!
 !----------------------------------------------------------!
+! *$script,third-party
 *$xmlhttprequest,third-party
 *$popup,third-party
 *$popunder,third-party
 *$other,third-party
+/^https?:\/\/(?:[a-z]{2}|[a-z]{5,7})?\.?[0-9a-z]{5,16}\.[a-z]{3,7}\/[a-z](?=[a-z]{0,25}[0-9A-Z])[0-9a-zA-Z]{3,26}\/\d{3,6}(?:[?&][_a-z0-9]+=[-0-9a-zA-Z]+)*$/$script,3p,redirect-rule=noop.js,match-case
 /admanager.js$script,redirect-rule=noopjs
-/gtag/js$script,redirect-rule=googletagmanager_gtm.js:5
+/gtag/js$script,xmlhttprequest,redirect-rule=googletagmanager_gtm.js:5
 !----------------------------------------------------------!
 !-------------------- Filter Exception --------------------!
 !----------------------------------------------------------!
-@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:maxstream)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)(?:[/?#].*)?$/$xmlhttprequest,third-party
+@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:locals3(?:canplay)?|maxstream|googleapis|iwanna|xnimgaaa)(?:-?(?:cdn?(?:d031)?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)(?:[/?#].*)?$/$xmlhttprequest,third-party
+@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:xnimgaaa)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)(?:[/?#].*)?$/$other,third-party
+!----------------------------------------------------------!
+!------------------ Filter Exception Path ------------------!
+!----------------------------------------------------------!
+! @@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:cdnsolutions)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)\/(?:[^?#]*\/)?(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))(?:(?:(?:[0-9]{1,5}|DanZafPutRa)(?:[-.][0-9A-Za-z]+)|(?:[0-9A-Za-z]+[-.])?(?:assetsLoader|chore|e(?:n|xt)|font|hls|manifest|page|runtime|start|video|xplayer)(?:[-.](?:[1-9]{1,2}|detect|face|mo(?:bile|dal)|player|vi(?:ew|sible))(?:[-.](?:[1-9]{1,2}|no))?(?:[-.](?:[1-9]{1,2}|ads))?)?)(?:\.min)?\.js(?:on)?)(?:[/?#].*)?$/$script,third-party
+@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:cdnxnsbb|plyr)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)\/(?:[^?#]*\/)?(?:(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3|4|p)(?:3|4|s|u8)?|svg|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$xmlhttprequest,third-party
+@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:cdnsolutions)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)\/(?:[^?#]*\/)?(?:(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3|4|p)(?:3|4|s|u8)?|svg|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$other,third-party
 !----------------------------------------------------------!
 !----------------------- Scriptlets -----------------------!
 !----------------------------------------------------------!
@@ -46,13 +55,15 @@ xhamster.*##+js(set-cookie, x_preroll_shown, true)
 !-------------------- Cosmetics Filter --------------------!
 !----------------------------------------------------------!
 ##:is([aria-label="Third Party Content"])
-##:is([class*="footer-ad"],[class*="header-ad"],[class*="native-banner"],[class*="pauseSpotContainer"],[class*="under-player-ad"],[class*="xplayer-hover-menu"])
-##:is([class="sidebar-ads"])
+##:is([class*="ad-configured"],[class*="ad-placement"],[class*="footer-ad"],[class*="header-ad"],[class*="native-banner"],[class*="pauseSpotContainer"],[class*="site-promotion"],[class*="under-player-ad"],[class*="under-player-banner"],[class*="xplayer-hover-menu"])
+*##:is([class*="--bottom"],[class*="--middle"]) > *:has-text(/^Loading\.\.\.$/):remove()
+*##:is([class*="isExp"][class*="isOneLine"],[class*="isExp"][class*="isOneLine"] ~ *)
+##:is([class="sidebar-ads"],[class24="video-link"])
 ##:is([class~="ad-container"])
-##:is([class~="thumb-list"]) > :not([class~="video-thumb--type-video"], [data-video-type])
-! ##:is([class~="thumb-list"]) > :is(:not([class~="video-thumb--type-video"], [data-video-type]), [data-is-custom-thumb="1"])
+##:is([class~="thumb-list"]) > :is(:not([class~="video-thumb--type-video"], [data-video-type],[class~="thumb-list-mobile-item--type-video"]), [class~="thumb-list-mobile-item--type-video"][data-player="true"])
 ##:is([data-role*="promo-messages"])
 ##:is([data-role="cookies-modal"])
 ##:is([id="tracking-url"])
 ##:is([id~="adContainer"])
 *##*:has(>:is([class*="adshare"]))
+*##:is([class*="--bottom"],[class*="--middle"],[class*="cam-thumb"]):not(:has(*))
