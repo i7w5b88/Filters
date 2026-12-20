@@ -75,7 +75,6 @@ xhamster.*##+js(set-cookie, x_preroll_shown, true)
 ##:is([class*="ad-configured"],[class*="ad-h5-recommend"],[class*="ad-placement"],[class*="footer-ad"],[class*="header-ad"],[class*="mika-float"],[class*="native-banner"],[class*="pauseSpotContainer"],[class*="site-promotion"],[class*="under-player-ad"],[class*="under-player-banner"],[class*="xplayer-hover-menu"])
 *##:is([class*="--bottom"],[class*="--middle"]) > *:has-text(/^Loading\.\.\.$/):remove()
 *##:is(:is([class*="gambit-banner"],[class*="gambit-poster"])[aria-label*="Sponsored"],:is([class*="isExp"][class*="isOneLine"]),[class*="isExp"][class*="isOneLine"] ~ *)
-*##:is([class*="gambit-banner"],[class*="gambit-poster"])[aria-label*="Sponsored"],[class*="isExp"][class*="isOneLine"],[class*="isExp"][class*="isOneLine"] ~ *
 ##:is([class="ad-player-overlay"],[class="sidebar-ads"],[class24="video-link"])
 ##:is([class~="ad-container"])
 ##:is([class~="thumb-list"]) > :is(:not([class~="video-thumb--type-video"], [data-video-type],[class~="thumb-list-mobile-item--type-video"]), [class~="thumb-list-mobile-item--type-video"][data-player="true"])
