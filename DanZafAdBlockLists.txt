@@ -54,7 +54,7 @@
 *##+js(set-constant, Element.prototype.requestPointerLock, noopFunc)
 *##+js(set-constant, document.exitPointerLock, noopFunc)
 *##+js(set-constant, googleAd, true)
-*##+js(set-constant, history.replaceState, noopFunc)
+*,~/(?:(?:challenges)\.)(?:cloudflare)\.(?:c(?:c|l(?:ick|oud)|n|om?)|i(?:d|o)|li|m(?:e(?:dia)?|y)?|net(?:work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)(?:\.id)?/##+js(set-constant, history.replaceState, noopFunc)
 *##+js(set-constant, initials.layout.layoutPromoProps.promoMessagesWrapperProps.shouldDisplayAdblockMessage, false)
 *##+js(set-constant, popundersPerIP, 0)
 *##+js(set-constant, rwt, noopFunc)
