@@ -13,9 +13,8 @@
 *$popup,third-party
 *$popunder,third-party
 *$other,third-party
-/^https?:\/\/(?:[a-z]{2}|[a-z]{5,7})?\.?[0-9a-z]{5,16}\.[a-z]{3,7}\/[a-z](?=[a-z]{0,25}[0-9A-Z])[0-9a-zA-Z]{3,26}\/\d{3,6}(?:[?&][_a-z0-9]+=[-0-9a-zA-Z]+)*$/$script,3p,redirect-rule=noop.js,match-case
-! /admanager.js$script,redirect-rule=noopjs
 /\/(?:ad(?:manager|sbygoogle))\.js$script,redirect-rule=noopjs
+/^https?:\/\/(?:[a-z]{2}|[a-z]{5,7})?\.?[0-9a-z]{5,16}\.[a-z]{3,7}\/[a-z](?=[a-z]{0,25}[0-9A-Z])[0-9a-zA-Z]{3,26}\/\d{3,6}(?:[?&][_a-z0-9]+=[-0-9a-zA-Z]+)*$/$script,3p,redirect-rule=noop.js,match-case
 /gtag/js$script,xmlhttprequest,redirect-rule=googletagmanager_gtm.js:5
 !----------------------------------------------------------!
 !-------------------- Filter Exception --------------------!
@@ -37,7 +36,7 @@
 !---------------- Filter Exception Path Dst ---------------!
 !----------------------------------------------------------!
 ! @@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:cdnsolutions)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|to(?:day)?|xyz)\/(?:[^?#]*\/)?(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))(?:(?:(?:[0-9]{1,5}|DanZafPutRa)(?:[-.][0-9A-Za-z]+)|(?:[0-9A-Za-z]+[-.])?(?:assetsLoader|chore|e(?:n|xt)|font|hls|manifest|page|runtime|start|video|xplayer)(?:[-.](?:[1-9]{1,2}|detect|face|mo(?:bile|dal)|player|vi(?:ew|sible))(?:[-.](?:[1-9]{1,2}|no))?(?:[-.](?:[1-9]{1,2}|ads))?)?)(?:\.min)?\.js(?:on)?)(?:[/?#].*)?$/$script,third-party
-@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:cdnxnsbb|plyr)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)\/(?:[^?#]*\/)?(?:(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3|4|p)(?:3|4|s|u8)?|svg|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$xmlhttprequest,third-party
+@@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:cdnxnsbb|googleapis|plyr|talei|relvona)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)\/(?:[^?#]*\/)?(?:((?:recaptcha|turnstile|translate(?:_http)?)(?:\/[^?#]*)?|v1/translateHtml)|(?!(?:ad))[^?#\/]*\.(?:bnc|css|js|key|m(?:3|4|p)(?:3|4|s|u8)?|svg|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$xmlhttprequest,third-party
 ! @@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:cdnxnsbb|plyr)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)\/(?:[^?#]*\/)?(?:(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3|4|p)(?:3|4|s|u8)?|svg|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$popup,third-party
 ! @@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:cdnxnsbb|plyr)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)\/(?:[^?#]*\/)?(?:(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3|4|p)(?:3|4|s|u8)?|svg|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$popunder,third-party
 @@/^https?:\/\/(?:[0-9A-Za-z](?:[0-9A-Za-z-]{0,61}[0-9A-Za-z])?\.)*(?:cdnsolutions)(?:-?(?:cdn?|usergeneratedcontent))?\.(?:c(?:c|l(?:ick|oud)|n|o(?:\.id|m)?)|i(?:d|o)|li|m(?:e(?:dia)?|y)|net(?:\.id|work)?|o(?:n(?:lin)?e|rg|vh)|s(?:ite|o|x)|t(?:o(?:day)?|v)|xyz)\/(?:[^?#]*\/)?(?:(?:recaptcha|turnstile)(?:\/[^?#]*)?|(?!(?:ad))[^?#\/]*\.(?:css|js|m(?:3|4|p)(?:3|4|s|u8)?|svg|t(?:s|xt)|woff2?))(?:[/?#].*)?$/$other,third-party
@@ -75,10 +74,8 @@ xhamster.*##+js(set-cookie, x_preroll_shown, true)
 !----------------------------------------------------------!
 ##:is([aria-label="Third Party Content"])
 ##:is([class*="ad-configured"],[class*="ad-h5-recommend"],[class*="ad-placement"],[class*="banner-slot"],[class*="card--studio"],[class*="footer-ad"],[class*="header-ad"],[class*="mika-float"],[class*="native-banner"],[class*="pauseSpotContainer"],[class*="poster-preview"],[class*="site-promotion"],[class*="ssp-slot"],[class*="under-player-ad"],[class*="under-player-banner"],[class*="xplayer-hover-menu"])
-*##:is([class*="--bottom"],[class*="--middle"]) > *:has-text(/^Loading\.\.\.$/):remove()
-*##:is(:is([class*="gambit-banner"],[class*="gambit-poster"],[class*="gambit-ribbon"])[aria-label*="Sponsored"],:is([class*="isExp"][class*="isOneLine"]),[class*="isExp"][class*="isOneLine"] ~ *)
 ##:is([class="ad-player-overlay"],[class="sidebar-ads"],[class24="video-link"])
-##:is([class~="a2hs-bar"],[class~="ad-container"])
+##:is([class~="a2hs-bar"],[class~="ad-container"],[class~="pc-ctrl__mid"],[class~="pc-rail"])
 ##:is([class~="thumb-list"]) > :is(:not([class~="video-thumb--type-video"], [data-video-type],[class~="thumb-list-mobile-item--type-video"]), [class~="thumb-list-mobile-item--type-video"][data-player="true"])
 ##:is([data-role*="promo-messages"])
 ##:is([data-role="cookies-modal"])
@@ -86,7 +83,10 @@ xhamster.*##+js(set-cookie, x_preroll_shown, true)
 ##:is([id="tracking-url"])
 ##:is([id~="adContainer"],[id~="adOverlay"])
 *##*:has(>:is([class*="adshare"],[class*="ssp-slot"]))
+*##:is(:is([class*="gambit-banner"],[class*="gambit-poster"],[class*="gambit-ribbon"])[aria-label*="Sponsored"],:is([class*="isExp"][class*="isOneLine"]),[class*="isExp"][class*="isOneLine"] ~ *)
+*##:is([class*="--bottom"],[class*="--middle"]) > *:has-text(/^Loading\.\.\.$/):remove()
 *##:is([class*="--bottom"],[class*="--middle"],[class*="cam-thumb"]):not(:has(*))
 *##:is([style*="2147483647"],[style*="9999999"])
-! *##:is([style*="position:absolute"][style*="inset:0"][style*="flex-direction:column"])
 *##:matches-attr(/^data-say-ads/)
+huang.guo.xxx##[class*="modal-backdrop"]
+virtuavixen.com##[class*="card--studio"]
