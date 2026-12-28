@@ -47,6 +47,7 @@
 *##+js(abort-current-script, document.createElement, adblock)
 *##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, , elements, .main-wrap)
 *##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, /^function\(\)\{const t=Date\.now.+window\.open\(e\.url/)
+*##+js(prevent-addEventListener, /^(?:auxclick|click|contextmenu|dblclick|mouse(?:down|up)|pointer(?:down|up|cancel)|touch(?:start|end|cancel))$/, preventDefault, elements, #player)
 *##+js(prevent-addEventListener, contextmenu, event.dispatch.apply)
 *##+js(prevent-addEventListener, , popMagic)
 *##+js(set-constant, clientSide.adbDetect, noopFunc)
